@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Series Tracker free on Android, Pro License for €1,49, or the Deluxe Bundle with Transchyroll (Windows + Android) for €2,49: track every episode and export your Crunchyroll lists.">
+  <meta name="theme-color" content="#0B0D10">
+  <title>Series Tracker &amp; Transchyroll Ecosystem</title>
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('tc-eco-theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+        var supported = ['en', 'it', 'pt', 'es', 'de'];
+        var savedLang = localStorage.getItem('tc-eco-lang');
+        if (supported.indexOf(savedLang) !== -1) {
+          document.documentElement.setAttribute('lang', savedLang);
+        } else {
+          var navLang = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase();
+          var detected = 'en';
+          var autoSupported = ['it', 'pt', 'es', 'de'];
+          for (var i = 0; i < autoSupported.length; i++) {
+            if (navLang.indexOf(autoSupported[i]) === 0) {
+              detected = autoSupported[i];
+              break;
+            }
+          }
+          document.documentElement.setAttribute('lang', detected);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- A. FIXED TOP NAVBAR -->
+  <header class="navbar" id="top">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand" aria-label="Series Tracker & Transchyroll Ecosystem Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+        </span>
+        <span class="brand-name">Series Tracker</span>
+        <span class="brand-badge">Ecosystem</span>
+      </a>
+
+      <nav class="nav-links" id="nav-menu" aria-label="Main navigation" data-i18n-aria="nav_main_aria">
+        <a href="#series-tracker" class="nav-link" data-i18n="nav_series_tracker">Series Tracker</a>
+        <a href="#transchyroll" class="nav-link" data-i18n="nav_transchyroll">Transchyroll</a>
+        <a href="#download-pricing" class="nav-link" data-i18n="nav_pricing">Download &amp; Pricing</a>
+        <a href="#how-it-works" class="nav-link" data-i18n="nav_how_it_works">How It Works</a>
+        <a href="#faq" class="nav-link" data-i18n="nav_faq">FAQ</a>
+        <a href="#contact" class="nav-link" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-select-wrap">
+          <svg class="lang-globe" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <select id="lang-select" class="lang-select" aria-label="Select language" data-i18n-aria="lang_select_aria">
+            <option value="en">EN — English</option>
+            <option value="it">IT — Italiano</option>
+            <option value="pt">PT — Português</option>
+            <option value="es">ES — Español</option>
+            <option value="de">DE — Deutsch</option>
+          </select>
+        </div>
+
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark or light theme" data-i18n-aria="theme_toggle_aria" title="Toggle theme">
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="theme-label" id="theme-label">Light</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" data-i18n-aria="menu_open_aria" aria-expanded="false" aria-controls="nav-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- B. HERO SECTION (Primary focus on Series Tracker) -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <div class="hero-pill">
+          <span class="emerald-dot" aria-hidden="true"></span>
+          <span data-i18n="hero_badge">Available now for Android &amp; Windows</span>
+        </div>
+        <h1 class="hero-title" data-i18n="hero_title">Track every episode of your series and anime. Transfer your lists in one click.</h1>
+        <p class="hero-subtitle" data-i18n="hero_subtitle">
+          Start free with Series Tracker on Android, unlock Pro features for &euro;1,49, or choose the Deluxe Bundle including Transchyroll for PC and smartphone.
+        </p>
+        <div class="hero-cta">
+          <a href="https://github.com/alecbob/transchyroll-suite-series-tracker/releases/download/v1.0/MediaTracker-v0.11.apk" download="MediaTracker-v0.11.apk" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+            <span data-i18n="hero_cta_st">Download Series Tracker Free</span>
+          </a>
+          <a href="#deluxe-bundle" class="btn btn-secondary btn-lg">
+            <span data-i18n="hero_cta_deluxe">See Deluxe Bundle &mdash; &euro;2,49</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. SHOWCASE 1 (PRIMARY): SERIES TRACKER (Android) -->
+    <section class="section" id="series-tracker">
+      <div class="container">
+        <div class="featured-card split-layout">
+          <!-- Left: Details and Quick Link -->
+          <div class="product-info">
+            <div class="badge-group">
+              <span class="badge badge-orange" data-i18n="st_badge_main">Main App</span>
+              <span class="badge badge-neutral" data-i18n="st_badge_only">Android Only (.apk)</span>
+              <span class="badge badge-emerald" data-i18n="st_badge_free">Free</span>
+            </div>
+
+            <h2 class="section-title">Series Tracker</h2>
+            <p class="section-desc" data-i18n="st_desc">
+              The lightweight smartphone app built to keep track of every TV show and anime you follow, featuring automatic cover art and one-tap episode updates.
+            </p>
+
+            <ul class="feature-list">
+              <li>
+                <span class="feature-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </span>
+                <span data-i18n-html="st_feat_1">Visual episode progress with orange progress bars and a quick <strong>&ldquo;+1 Ep&rdquo;</strong> button.</span>
+              </li>
+              <li>
+                <span class="feature-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                </span>
+                <span data-i18n-html="st_feat_2">Clean organization across &ldquo;Watching&rdquo;, &ldquo;Plan to Watch&rdquo;, and &ldquo;Completed&rdquo;.</span>
+              </li>
+              <li>
+                <span class="feature-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                </span>
+                <span data-i18n="st_feat_3">Direct import of Transchyroll files and safe local backups.</span>
+              </li>
+            </ul>
+
+            <div class="showcase-quick-actions">
+              <div class="showcase-btn-row">
+                <a href="https://github.com/alecbob/transchyroll-suite-series-tracker/releases/download/v1.0/MediaTracker-v0.11.apk" download="MediaTracker-v0.11.apk" rel="noopener noreferrer" class="btn btn-primary">
+                  <span data-i18n="plan_free_btn">Download Free APK</span>
+                </a>
+                <a href="#tier-series-tracker" class="btn btn-secondary" data-i18n="st_showcase_pro_cta">
+                  Unlock Pro &mdash; &euro;1,49 &rarr;
+                </a>
+              </div>
+              <p class="free-note" data-i18n="st_download_note">No sign-up required &bull; Compatible with Android 8.0+</p>
+            </div>
+          </div>
+
+          <!-- Right: Smartphone Frame / Video -->
+          <div class="product-media">
+            <div class="phone-showcase-frame">
+              <div class="frame-header">
+                <div class="frame-dots" aria-hidden="true">
+                  <span class="dot red"></span>
+                  <span class="dot yellow"></span>
+                  <span class="dot green"></span>
+                </div>
+                <span class="frame-title" data-i18n="st_frame_title">Series Tracker &mdash; Android App</span>
+                <span class="frame-pill-free" data-i18n="st_badge_free">Free</span>
+              </div>
+
+              <div class="media-stage st-stage">
+                <video class="demo-video" autoplay loop muted playsinline src="assets/videos/series-tracker-demo.mp4"></video>
+
+                <!-- Automatic fallback interactive Series Tracker mockup -->
+                <div class="mockup-fallback st-phone-mockup" aria-label="Animated Series Tracker Android preview" data-i18n-aria="st_mock_aria">
+                  <div class="st-phone-shell">
+                    <div class="st-phone-notch"></div>
+                    <div class="st-phone-ui">
+                      <div class="st-ui-top">
+                        <strong>Series Tracker</strong>
+                        <span class="st-ui-tabs">
+                          <span class="active" data-i18n="st_tab_watching">Watching</span>
+                          <span data-i18n="st_tab_planned">Plan to Watch</span>
+                          <span data-i18n="st_tab_completed">Completed</span>
+                        </span>
+                      </div>
+
+                      <div class="st-series-card">
+                        <div class="st-cover" aria-hidden="true">
+                          <span>ANIME</span>
+                        </div>
+                        <div class="st-series-details">
+                          <div class="st-title-row">
+                            <h4>Frieren: Beyond Journey's End</h4>
+                            <span id="st-pct-badge">79%</span>
+                          </div>
+                          <p id="st-ep-text">Episode 19 / 24</p>
+                          <div class="progress-track">
+                            <div class="progress-fill" id="st-progress-fill" style="width: 79%"></div>
+                          </div>
+                          <div class="st-tap-row">
+                            <button type="button" class="st-tap-btn" id="st-plus-btn">+1 Ep</button>
+                            <span class="st-import-tag" data-i18n="st_imported_tag">Imported from Transchyroll</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="st-mini-row">
+                        <span>Solo Leveling &bull; 11 / 12</span>
+                        <div class="mini-bar"><span style="width: 92%"></span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. SHOWCASE 2 (COMPANION UTILITY): TRANSCHYROLL (Windows + Android) -->
+    <section class="section alt-surface" id="transchyroll">
+      <div class="container">
+        <div class="companion-card split-layout split-inverted">
+          <!-- Left: 16:9 Media Stage with PC Demo / Android Demo switcher -->
+          <div class="product-media" data-media-switcher="transchyroll">
+            <div class="media-switcher-bar" role="tablist" aria-label="Select Transchyroll demo platform" data-i18n-aria="tc_tablist_aria">
+              <button type="button" class="switcher-btn active" role="tab" aria-selected="true" data-target="pc">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                <span data-i18n="tc_tab_pc">PC Demo</span>
+              </button>
+              <button type="button" class="switcher-btn" role="tab" aria-selected="false" data-target="android">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                <span data-i18n="tc_tab_android">Android Demo</span>
+              </button>
+            </div>
+
+            <div class="app-frame">
+              <div class="frame-header">
+                <div class="frame-dots" aria-hidden="true">
+                  <span class="dot red"></span>
+                  <span class="dot yellow"></span>
+                  <span class="dot green"></span>
+                </div>
+                <span class="frame-title" id="tc-frame-title">Transchyroll Desktop &mdash; Windows</span>
+                <span class="frame-pill-ok" data-i18n="tc_frame_local">Local</span>
+              </div>
+
+              <div class="media-stage">
+                <!-- PC Demo Pane -->
+                <div class="media-pane active" data-pane="pc">
+                  <video class="demo-video" autoplay loop muted playsinline src="assets/videos/transchyroll-demo.mp4"></video>
+
+                  <div class="mockup-fallback tc-pc-mockup" aria-label="Animated Transchyroll PC mockup" data-i18n-aria="tc_mock_pc_aria">
+                    <div class="tc-mock-top">
+                      <div class="tc-route">
+                        <span class="tc-node">Crunchyroll</span>
+                        <span class="tc-arrow" aria-hidden="true">&rarr;</span>
+                        <span class="tc-node accent" data-i18n="tc_mock_target">JSON / CSV</span>
+                      </div>
+                      <span class="tc-done-badge" data-i18n="tc_mock_done">100% Completed</span>
+                    </div>
+
+                    <div class="tc-progress-card">
+                      <div class="tc-progress-info">
+                        <strong data-i18n="tc_mock_ready_title">List exported: Windows &amp; Android ready</strong>
+                        <span>100%</span>
+                      </div>
+                      <div class="progress-track">
+                        <div class="progress-fill animate-100"></div>
+                      </div>
+                      <div class="tc-formats">
+                        <span class="fmt active" data-i18n="tc_mock_fmt_json">JSON (Series Tracker)</span>
+                        <span class="fmt">CSV</span>
+                        <span class="fmt" data-i18n="tc_mock_fmt_backup">Local backup</span>
+                      </div>
+                    </div>
+
+                    <div class="tc-log">
+                      <div data-i18n-html="tc_mock_log_1"><span>[OK]</span> Watchlist &amp; History read locally (48 series)</div>
+                      <div class="log-accent" data-i18n-html="tc_mock_log_2"><span>[READY]</span> File exported &bull; Ready for Series Tracker</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Android Demo Pane -->
+                <div class="media-pane" data-pane="android">
+                  <div class="mockup-fallback tc-android-mockup" aria-label="Animated Transchyroll Android mockup" data-i18n-aria="tc_mock_android_aria">
+                    <div class="mini-phone">
+                      <div class="mini-phone-notch"></div>
+                      <div class="mini-phone-screen">
+                        <div class="mp-head">
+                          <strong>Transchyroll</strong>
+                          <span class="badge-mini-emerald">APK</span>
+                        </div>
+                        <div class="mp-card">
+                          <small data-i18n="tc_mock_mob_sub">Mobile Export</small>
+                          <strong data-i18n="tc_mock_ready_title">List exported: Windows &amp; Android ready</strong>
+                          <div class="progress-track"><div class="progress-fill" style="width: 100%"></div></div>
+                        </div>
+                        <div class="mp-cta" data-i18n="tc_mock_mob_cta">Open in Series Tracker &rarr;</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Companion Utility Details & Deluxe Link -->
+          <div class="product-info">
+            <div class="badge-group">
+              <span class="badge badge-neutral" data-i18n="tc_badge_companion">Companion Utility</span>
+              <span class="badge badge-emerald" data-i18n="tc_badge_win">Windows (.exe)</span>
+              <span class="badge badge-emerald" data-i18n="tc_badge_and">Android (.apk)</span>
+            </div>
+
+            <h2 class="section-title">Transchyroll</h2>
+            <p class="section-desc" data-i18n="tc_desc">
+              The ideal companion tool for Crunchyroll users who want to extract their watchlist and watch history into clean files (JSON / CSV), ready for local backup or instant import into Series Tracker.
+            </p>
+
+            <ul class="feature-list">
+              <li>
+                <span class="feature-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                </span>
+                <span data-i18n-html="tc_feat_1"><strong>Two apps included in Deluxe:</strong> Windows PC desktop app and Android mobile app.</span>
+              </li>
+              <li>
+                <span class="feature-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </span>
+                <span data-i18n="tc_feat_2">Automatic extraction of titles, seasons, and watched episodes with zero manual work.</span>
+              </li>
+              <li>
+                <span class="feature-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <span data-i18n-html="tc_feat_3"><strong>100% local &amp; private:</strong> no credentials or data ever stored on external servers.</span>
+              </li>
+              <li>
+                <span class="feature-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span data-i18n="tc_feat_4">100% compatible with quick import inside Series Tracker.</span>
+              </li>
+            </ul>
+
+            <div class="showcase-quick-actions">
+              <a href="#deluxe-bundle" class="btn btn-secondary" data-i18n="tc_showcase_cta">
+                Explore Deluxe Bundle &mdash; &euro;2,49 &rarr;
+              </a>
+              <p class="free-note" data-i18n="tc_showcase_note">Includes Transchyroll PC + Android and the Series Tracker Pro license key</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. MAIN PRICING & DOWNLOAD SECTION (2-Level Hierarchy) -->
+    <section class="section" id="download-pricing">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="badge badge-orange" data-i18n="pricing_badge">Download &amp; Licenses</span>
+          <h2 class="section-title" data-i18n="pricing_title">Download &amp; Pricing</h2>
+          <p class="section-desc" data-i18n="pricing_desc">Start free with Series Tracker on Android, upgrade to Pro, or grab the all-in-one Deluxe Bundle.</p>
+        </div>
+
+        <!-- LEVEL 1 (PRIMARY): Series Tracker — Android App -->
+        <div class="tier-primary-card" id="tier-series-tracker">
+          <div class="tier-header">
+            <div class="tier-header-text">
+              <div class="badge-group">
+                <span class="badge badge-orange" data-i18n="tier1_badge_main">Tier 1 &bull; Main App</span>
+                <span class="badge badge-neutral" data-i18n="st_badge_only">Android Only (.apk)</span>
+              </div>
+              <h3 class="tier-title" data-i18n="tier1_title">Series Tracker for Android</h3>
+              <p class="tier-subtitle" data-i18n="tier1_subtitle">Download the free app right now or activate a Pro key without losing any saved series.</p>
+            </div>
+          </div>
+
+          <div class="tier-columns">
+            <!-- Left Column: Base Version (Free) -->
+            <div class="plan-card plan-free">
+              <div class="plan-top">
+                <span class="badge badge-emerald" data-i18n="plan_free_badge">Base Version</span>
+                <h4 class="plan-name" data-i18n="plan_free_title">Start Free</h4>
+                <div class="price-row">
+                  <span class="price-now">&euro;0</span>
+                </div>
+                <p class="price-note" data-i18n="plan_free_sub">No sign-up required</p>
+              </div>
+
+              <ul class="plan-features">
+                <li>
+                  <span class="plan-check emerald" aria-hidden="true">&#10003;</span>
+                  <span data-i18n="plan_free_f1">Up to 5 active TV series or anime</span>
+                </li>
+                <li>
+                  <span class="plan-check emerald" aria-hidden="true">&#10003;</span>
+                  <span data-i18n="plan_free_f2">Episode progress tracking and automatic cover art</span>
+                </li>
+                <li>
+                  <span class="plan-check emerald" aria-hidden="true">&#10003;</span>
+                  <span data-i18n="plan_free_f3">Zero ads &bull; Upgrade anytime without losing your data</span>
+                </li>
+              </ul>
+
+              <div class="plan-cta">
+                <a href="https://github.com/alecbob/transchyroll-suite-series-tracker/releases/download/v1.0/MediaTracker-v0.11.apk" download="MediaTracker-v0.11.apk" rel="noopener noreferrer" class="btn btn-outline-strong btn-checkout">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span data-i18n="plan_free_btn">Download Free APK</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Column: Series Tracker Pro License -->
+            <div class="plan-card plan-pro">
+              <div class="plan-top">
+                <div class="offer-badge" data-i18n="plan_pro_offer">LAUNCH OFFER &bull; First 100 downloads only</div>
+                <h4 class="plan-name" data-i18n="plan_pro_title">Unlock Tracker Pro</h4>
+                <div class="price-row">
+                  <span class="price-old">&euro;2,99</span>
+                  <span class="price-now">&euro;1,49</span>
+                  <span class="discount-pill">-50%</span>
+                </div>
+                <p class="price-note" data-i18n="plan_pro_sub">One-time payment &bull; Serial key only</p>
+              </div>
+
+              <ul class="plan-features">
+                <li>
+                  <span class="plan-check orange" aria-hidden="true">&#10003;</span>
+                  <span data-i18n="plan_pro_f1">Unlimited TV series and anime</span>
+                </li>
+                <li>
+                  <span class="plan-check orange" aria-hidden="true">&#10003;</span>
+                  <span data-i18n="plan_pro_f2">Unlocks full local Backup &amp; Restore features</span>
+                </li>
+                <li>
+                  <span class="plan-check orange" aria-hidden="true">&#10003;</span>
+                  <span data-i18n="plan_pro_f3">Enter the code in the free app without reinstalling or losing saved shows</span>
+                </li>
+              </ul>
+
+              <div class="plan-cta">
+                <a href="https://alecbobber.gumroad.com/l/rfibst" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-checkout">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+                  </svg>
+                  <span data-i18n="plan_pro_btn">Buy Pro Key &mdash; &euro;1,49</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LEVEL 2 (BELOW): Deluxe Bundle — All Inclusive -->
+        <div class="deluxe-card" id="deluxe-bundle">
+          <div class="deluxe-top-badge">
+            <span class="badge badge-amber" data-i18n="deluxe_badge">DELUXE BUNDLE &bull; First 100 downloads only</span>
+          </div>
+
+          <div class="deluxe-grid">
+            <div class="deluxe-info">
+              <h3 class="deluxe-title" data-i18n="deluxe_title">Complete Bundle: Transchyroll (PC + Android) + Series Tracker Pro</h3>
+              <p class="deluxe-subtitle" data-i18n="deluxe_subtitle">The ultimate setup for Crunchyroll users who want unlimited tracking and effortless transfers.</p>
+
+              <ul class="deluxe-features">
+                <li>
+                  <span class="plan-check amber" aria-hidden="true">&#10003;</span>
+                  <span data-i18n-html="deluxe_f1"><strong>Transchyroll for Windows (.exe)</strong> &mdash; Export watchlist and watch history from PC</span>
+                </li>
+                <li>
+                  <span class="plan-check amber" aria-hidden="true">&#10003;</span>
+                  <span data-i18n-html="deluxe_f2"><strong>Transchyroll for Android (.apk)</strong> &mdash; Extract your lists directly from smartphone</span>
+                </li>
+                <li>
+                  <span class="plan-check amber" aria-hidden="true">&#10003;</span>
+                  <span data-i18n-html="deluxe_f3"><strong>Series Tracker Pro license key included</strong> &mdash; Unlimited series and backups (valid for up to 3 devices)</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="deluxe-price-box">
+              <div class="price-row">
+                <span class="price-old">&euro;4,99</span>
+                <span class="price-now">&euro;2,49</span>
+                <span class="discount-pill amber-pill">-50%</span>
+              </div>
+              <p class="price-note" data-i18n="deluxe_price_note">One-time payment &bull; Save 50% &bull; All 3 products included</p>
+              <a href="https://alecbobber.gumroad.com/l/rfibst" target="_blank" rel="noopener noreferrer" class="btn btn-amber btn-checkout">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span data-i18n="deluxe_btn">Buy Deluxe Bundle &mdash; &euro;2,49</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- F. HOW THEY WORK TOGETHER (3 horizontal steps) -->
+    <section class="section alt-surface" id="how-it-works">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="badge badge-orange" data-i18n="how_badge">Seamless Workflow</span>
+          <h2 class="section-title" data-i18n="how_title">How they work together</h2>
+          <p class="section-desc" data-i18n="how_desc">Three quick steps to carry your entire anime library everywhere you go.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-number">1</div>
+            <h3 data-i18n="step1_title">Export with Transchyroll</h3>
+            <p data-i18n="step1_desc">Pull your Crunchyroll watchlist from your PC or phone in just seconds.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-number">2</div>
+            <h3 data-i18n="step2_title">Import on Android</h3>
+            <p data-i18n="step2_desc">Open the generated file directly in Series Tracker without retyping anything.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-number">3</div>
+            <h3 data-i18n="step3_title">Track every episode</h3>
+            <p data-i18n="step3_desc">Update watched episodes anywhere you are with a single tap.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- G. FAQ SECTION (Clickable Accordion) -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="badge badge-neutral" data-i18n="faq_badge">Common Questions</span>
+          <h2 class="section-title" data-i18n="faq_title">FAQ</h2>
+          <p class="section-desc" data-i18n="faq_desc">Quick answers on Pro licensing, the Deluxe Bundle, Android APKs, and Windows SmartScreen.</p>
+        </div>
+
+        <div class="faq-list" id="faq-accordion">
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span data-i18n="faq1_q">If I download Series Tracker free and buy the Pro key later, will I lose my series?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p data-i18n="faq1_a">No: you do not need to uninstall anything. Simply enter the serial key received by email inside the app settings to unlock Pro features while keeping all your saved data.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span data-i18n="faq2_q">What is the difference between the Pro License (&euro;1,49) and the Deluxe Bundle (&euro;2,49)?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p data-i18n-html="faq2_a">For <strong>&euro;1,49</strong> you receive the unique serial key to unlock Series Tracker Pro on Android; for <strong>&euro;2,49</strong> you get both the Pro key (valid for up to 3 devices) and both the Windows PC (<code>.exe</code>) and Android (<code>.apk</code>) versions of Transchyroll.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span data-i18n="faq3_q">What does &ldquo;First 100 downloads only&rdquo; mean?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p data-i18n="faq3_a">It is our promotional launch pricing: once the first 100 bundles and licenses are claimed, prices return to the standard &euro;2,99 for the Pro License and &euro;4,99 for the Deluxe Bundle.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span data-i18n="faq4_q">How do I install APKs on Android and bypass the SmartScreen warning on Windows?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p data-i18n-html="faq4_a">On <strong>Android</strong>, open the downloaded <code>.apk</code> file and enable <strong>&ldquo;Allow from this source&rdquo;</strong> when prompted. On <strong>Windows</strong>, SmartScreen warnings are normal for independent software without an expensive code-signing certificate: click <strong>&ldquo;More info&rdquo; &rarr; &ldquo;Run anyway&rdquo;</strong> to launch <code>Transchyroll.exe</code> safely.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- H. DIRECT SUPPORT & CONTACT FORM -->
+    <section class="section alt-surface" id="contact">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="badge badge-neutral" data-i18n="support_badge">Direct Support</span>
+          <h2 class="section-title" data-i18n="support_title">Contact</h2>
+          <p class="section-desc" data-i18n="support_desc">Have questions about licenses, installation, exports, or bug reports? We respond quickly.</p>
+        </div>
+
+        <form class="contact-form contact-form-centered" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="INSERISCI_LA_TUA_CHIAVE_WEB3FORMS">
+          <input type="hidden" name="from_name" value="Series Tracker & Transchyroll Ecosystem">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contact-name" data-i18n="form_name_label">Name</label>
+              <input type="text" id="contact-name" name="name" placeholder="Your name" data-i18n-placeholder="form_name_ph" required>
+            </div>
+            <div class="form-group">
+              <label for="contact-email" data-i18n="form_email_label">Email</label>
+              <input type="email" id="contact-email" name="email" placeholder="name@example.com" data-i18n-placeholder="form_email_ph" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-subject" data-i18n="form_subject_label">Subject</label>
+            <select id="contact-subject" name="subject" required>
+              <option value="Series Tracker Support" data-i18n="form_opt_st">Series Tracker Support</option>
+              <option value="Transchyroll Support" data-i18n="form_opt_tc">Transchyroll Support</option>
+              <option value="License Key / Payment Issue" data-i18n="form_opt_license">License Key / Payment Issue</option>
+              <option value="Bug Report / Feedback" data-i18n="form_opt_bug">Bug Report / Feedback</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-message" data-i18n="form_msg_label">Message</label>
+            <textarea id="contact-message" name="message" rows="4" placeholder="Write your message here..." data-i18n-placeholder="form_msg_ph" required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-submit" id="contact-submit-btn">
+            <span data-i18n="form_submit">Send message</span>
+          </button>
+
+          <div class="form-feedback" id="form-feedback" role="status" aria-live="polite" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- I. FOOTER WITH LEGAL DISCLAIMER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <strong>Series Tracker &amp; Transchyroll Ecosystem</strong>
+          <span data-i18n="footer_sub">&copy; 2026 &bull; Series Tracker (Android) &amp; Transchyroll (Windows &amp; Android)</span>
+        </div>
+        <div class="footer-links">
+          <a href="#series-tracker" data-i18n="nav_series_tracker">Series Tracker</a>
+          <a href="#transchyroll" data-i18n="nav_transchyroll">Transchyroll</a>
+          <a href="#download-pricing" data-i18n="nav_pricing">Download &amp; Pricing</a>
+          <a href="#how-it-works" data-i18n="nav_how_it_works">How It Works</a>
+          <a href="#faq" data-i18n="nav_faq">FAQ</a>
+          <a href="#contact" data-i18n="nav_contact">Contact</a>
+        </div>
+      </div>
+      <div class="footer-disclaimer">
+        <p data-i18n="footer_disclaimer">
+          Series Tracker and Transchyroll are independent software projects. Transchyroll is not affiliated, associated, authorized, endorsed by, or in any way officially connected with Crunchyroll, LLC or Sony Pictures Entertainment.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/translations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
