@@ -432,80 +432,38 @@ button {
   z-index: 0;
 }
 
-.hero-layout {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 48px;
-}
-
-.hero-dock-card {
-  padding: 24px 26px 20px;
-  border-radius: 24px;
-  background: var(--bg-card);
-  border: 1px solid rgba(255, 107, 0, 0.36);
-  box-shadow: var(--shadow-glow);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
-}
-
-.hero-dock-icons {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 18px;
-}
-
-.hero-dock-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 9px;
-  text-align: center;
-  transition: transform var(--transition);
-}
-
-.hero-dock-item:hover {
-  transform: translateY(-4px);
-  z-index: 2;
-}
-
-.hero-dock-icon {
-  width: 84px;
-  height: 84px;
-  border-radius: 20px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38), 0 0 22px rgba(255, 107, 0, 0.24);
-}
-
-.hero-dock-name {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  letter-spacing: -0.01em;
-}
-
-.hero-dock-footer {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-
 .hero-content {
   position: relative;
   z-index: 1;
-  max-width: 740px;
-  text-align: left;
+  max-width: 840px;
+  text-align: center;
+}
+
+.hero-app-pair-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.hero-app-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero-pair-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  box-shadow: 0 8px 22px rgba(255, 107, 0, 0.28);
+}
+
+.hero-pair-plus {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text-muted);
 }
 
 .hero-pill {
@@ -532,15 +490,15 @@ button {
 
 .hero-title {
   margin: 0 0 18px;
-  font-size: clamp(2rem, 4.1vw, 3.1rem);
+  font-size: clamp(2rem, 4.3vw, 3.2rem);
   line-height: 1.13;
   letter-spacing: -0.03em;
   font-weight: 800;
 }
 
 .hero-subtitle {
-  margin: 0 0 32px;
-  max-width: 650px;
+  margin: 0 auto 34px;
+  max-width: 670px;
   font-size: clamp(1rem, 1.7vw, 1.14rem);
   color: var(--text-secondary);
 }
@@ -548,7 +506,7 @@ button {
 .hero-cta {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-start;
+  justify-content: center;
   gap: 14px;
 }
 
@@ -603,9 +561,9 @@ button {
 }
 
 .product-title-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
   flex-shrink: 0;
   box-shadow: 0 8px 22px rgba(255, 107, 0, 0.28);
 }
@@ -1453,24 +1411,6 @@ button {
     gap: 14px;
   }
 
-  .hero-layout {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    gap: 28px;
-  }
-
-  .hero-content {
-    text-align: center;
-  }
-
-  .hero-subtitle {
-    margin: 0 auto 30px;
-  }
-
-  .hero-cta {
-    justify-content: center;
-  }
-
   .split-layout,
   .tier-columns,
   .deluxe-grid {
@@ -1569,20 +1509,6 @@ button {
     width: 30px;
     height: 30px;
     border-radius: 8px;
-  }
-
-  .hero-dock-card {
-    padding: 18px 20px 16px;
-  }
-
-  .hero-dock-icons {
-    gap: 14px;
-  }
-
-  .hero-dock-icon {
-    width: 72px;
-    height: 72px;
-    border-radius: 17px;
   }
 
   .brand-badge {
