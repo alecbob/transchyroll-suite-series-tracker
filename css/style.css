@@ -652,27 +652,31 @@ button {
    Embedded Vertical 9:16 Video Players (Product Showcases)
    ========================================================================== */
 .tc-split-layout {
-  grid-template-columns: 0.88fr 1.12fr;
+  grid-template-columns: minmax(0, 0.85fr) minmax(540px, 1.15fr);
 }
 
 .st-reel-wrap {
   align-items: center;
-}
-
-.st-reel-wrap .reel-device-frame {
-  width: min(100%, 259px);
-}
-
-.tc-reels-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 250px));
   justify-content: center;
-  gap: 16px;
 }
 
-.reel-device-frame {
+.tc-reel-wrap {
+  align-items: center;
+  justify-content: center;
+}
+
+.tc-reels-row {
   width: 100%;
-  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.video-card {
+  width: 100%;
+  border-radius: 16px;
   background: var(--bg-elevated);
   border: 1px solid rgba(255, 107, 0, 0.38);
   box-shadow: 0 0 0 1px rgba(255, 107, 0, 0.14), 0 16px 38px rgba(0, 0, 0, 0.28);
@@ -680,9 +684,19 @@ button {
   transition: border-color var(--transition), box-shadow var(--transition);
 }
 
-.reel-device-frame:hover {
+.video-card:hover {
   border-color: rgba(255, 107, 0, 0.62);
   box-shadow: var(--shadow-glow);
+}
+
+.st-video-card {
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.tc-video-card {
+  flex: 1 1 230px;
+  max-width: 260px;
 }
 
 .frame-pill-orange {
@@ -695,19 +709,26 @@ button {
   border: 1px solid rgba(255, 107, 0, 0.34);
 }
 
-.video-frame-9x16 {
+.video-wrapper {
   position: relative;
   width: 100%;
   aspect-ratio: 9 / 16;
-  max-height: 460px;
-  background: #090B0E;
   overflow: hidden;
+  border-radius: 16px;
+  background: #090B0E;
+}
+
+.st-video-card .video-wrapper {
+  max-width: 300px;
+}
+
+.tc-video-card .video-wrapper {
+  max-width: 260px;
 }
 
 .reel-video {
   width: 100%;
   height: 100%;
-  aspect-ratio: 9 / 16;
   object-fit: cover;
   display: block;
   cursor: pointer;
@@ -719,12 +740,12 @@ button {
 
 .video-controls {
   position: absolute;
-  right: 10px;
-  bottom: 10px;
-  z-index: 3;
+  bottom: 12px;
+  right: 12px;
+  z-index: 10;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .video-ctrl-btn {
@@ -752,24 +773,24 @@ button {
   outline: none;
 }
 
-.video-frame-9x16 .icon-play,
-.video-frame-9x16 .icon-unmuted {
+.video-wrapper .icon-play,
+.video-wrapper .icon-unmuted {
   display: none;
 }
 
-.video-frame-9x16.is-paused .icon-pause {
+.video-wrapper.is-paused .icon-pause {
   display: none;
 }
 
-.video-frame-9x16.is-paused .icon-play {
+.video-wrapper.is-paused .icon-play {
   display: block;
 }
 
-.video-frame-9x16.is-unmuted .icon-muted {
+.video-wrapper.is-unmuted .icon-muted {
   display: none;
 }
 
-.video-frame-9x16.is-unmuted .icon-unmuted {
+.video-wrapper.is-unmuted .icon-unmuted {
   display: block;
 }
 
@@ -1275,13 +1296,19 @@ button {
 /* ==========================================================================
    Responsive
    ========================================================================== */
+@media (max-width: 1120px) {
+  .tc-split-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
 @media (max-width: 960px) {
   .nav-links {
     gap: 14px;
   }
 
   .split-layout,
-  .tc-split-layout,
   .tier-columns,
   .deluxe-grid {
     grid-template-columns: 1fr;
@@ -1290,13 +1317,6 @@ button {
 
   .steps-grid {
     grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 600px) {
-  .tc-reels-grid {
-    grid-template-columns: minmax(0, 260px);
-    gap: 18px;
   }
 }
 
