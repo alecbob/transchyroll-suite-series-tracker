@@ -15,9 +15,6 @@
   var metaDesc = document.querySelector('meta[name="description"]');
 
   var currentLang = 'en';
-  var currentTcMode = 'pc';
-  var epCurrent = 19;
-  var epTotal = 24;
 
   function t(key) {
     var dict = translations[currentLang] || translations.en || {};
@@ -46,23 +43,6 @@
       }
     }
     return 'en';
-  }
-
-  function updateEpisodeDisplay() {
-    var epText = document.getElementById('st-ep-text');
-    var pctBadge = document.getElementById('st-pct-badge');
-    var progressFill = document.getElementById('st-progress-fill');
-    var pct = Math.round((epCurrent / epTotal) * 100);
-    if (epText) epText.textContent = t('st_ep_word') + ' ' + epCurrent + ' / ' + epTotal;
-    if (pctBadge) pctBadge.textContent = pct + '%';
-    if (progressFill) progressFill.style.width = pct + '%';
-  }
-
-  function updateTcFrameTitle() {
-    var titleEl = document.getElementById('tc-frame-title');
-    if (titleEl) {
-      titleEl.textContent = currentTcMode === 'android' ? t('tc_frame_android') : t('tc_frame_pc');
-    }
   }
 
   function updateThemeLabel() {
@@ -115,8 +95,7 @@
     });
 
     updateThemeLabel();
-    updateTcFrameTitle();
-    updateEpisodeDisplay();
+    updateVideoControlLabels();
   }
 
   /* ========================================================================
@@ -179,68 +158,125 @@
   }
 
   /* ========================================================================
-     4. Automatic fallback for missing demo videos -> Animated Mockups
+     4. Vertical 9:16 Video Reels: Custom Play/Pause, Mute/Unmute & Visibility
      ======================================================================== */
-  document.querySelectorAll('.demo-video').forEach(function (video) {
-    var container = video.closest('.media-pane') || video.closest('.media-stage');
-    var fallback = container ? container.querySelector('.mockup-fallback') : null;
-    if (!fallback) return;
+  var reelVideos = Array.prototype.slice.call(document.querySelectorAll('.reel-video'));
 
-    function showFallback() {
-      video.classList.add('is-hidden');
-      fallback.classList.remove('is-hidden');
+  function syncVideoControlUI(video) {
+    var frame = video.closest('.video-frame-9x16');
+    if (!frame) return;
+
+    var isPaused = video.paused;
+    var isUnmuted = !video.muted;
+    frame.classList.toggle('is-paused', isPaused);
+    frame.classList.toggle('is-unmuted', isUnmuted);
+
+    var playBtn = frame.querySelector('.btn-play-pause');
+    if (playBtn) {
+      var playLabel = isPaused ? t('demo_play_aria') : t('demo_pause_aria');
+      var playTitle = isPaused ? t('demo_play_title') : t('demo_pause_title');
+      playBtn.setAttribute('aria-label', playLabel);
+      playBtn.setAttribute('title', playTitle);
     }
 
-    function showVideo() {
-      video.classList.remove('is-hidden');
-      fallback.classList.add('is-hidden');
+    var muteBtn = frame.querySelector('.btn-mute-toggle');
+    if (muteBtn) {
+      var muteLabel = isUnmuted ? t('demo_mute_aria') : t('demo_unmute_aria');
+      var muteTitle = isUnmuted ? t('demo_mute_title') : t('demo_unmute_title');
+      muteBtn.setAttribute('aria-label', muteLabel);
+      muteBtn.setAttribute('title', muteTitle);
     }
+  }
 
-    showFallback();
-    video.addEventListener('loadeddata', showVideo);
-    video.addEventListener('error', showFallback);
-  });
+  function updateVideoControlLabels() {
+    if (!reelVideos || !reelVideos.length) return;
+    reelVideos.forEach(syncVideoControlUI);
+  }
 
-  /* ========================================================================
-     5. Transchyroll PC Demo / Android Demo switcher
-     ======================================================================== */
-  document.querySelectorAll('[data-media-switcher]').forEach(function (wrapper) {
-    var buttons = wrapper.querySelectorAll('.switcher-btn');
-    var panes = wrapper.querySelectorAll('.media-pane');
+  function toggleReelPlay(video) {
+    if (video.paused) {
+      video.dataset.userPaused = 'false';
+      video.play().catch(function () {});
+    } else {
+      video.dataset.userPaused = 'true';
+      video.pause();
+    }
+    syncVideoControlUI(video);
+  }
 
-    buttons.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        currentTcMode = btn.getAttribute('data-target') || 'pc';
+  reelVideos.forEach(function (video) {
+    var frame = video.closest('.video-frame-9x16');
+    if (!frame) return;
 
-        buttons.forEach(function (b) {
-          b.classList.remove('active');
-          b.setAttribute('aria-selected', 'false');
-        });
-        btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
+    var playBtn = frame.querySelector('.btn-play-pause');
+    var muteBtn = frame.querySelector('.btn-mute-toggle');
 
-        panes.forEach(function (pane) {
-          pane.classList.toggle('active', pane.getAttribute('data-pane') === currentTcMode);
-        });
-
-        updateTcFrameTitle();
-      });
+    video.addEventListener('play', function () {
+      syncVideoControlUI(video);
     });
+    video.addEventListener('pause', function () {
+      syncVideoControlUI(video);
+    });
+    video.addEventListener('volumechange', function () {
+      syncVideoControlUI(video);
+    });
+
+    video.addEventListener('click', function () {
+      toggleReelPlay(video);
+    });
+
+    if (playBtn) {
+      playBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        toggleReelPlay(video);
+      });
+    }
+
+    if (muteBtn) {
+      muteBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var willUnmute = video.muted;
+        if (willUnmute) {
+          reelVideos.forEach(function (other) {
+            if (other !== video && !other.muted) {
+              other.muted = true;
+              syncVideoControlUI(other);
+            }
+          });
+        }
+        video.muted = !willUnmute;
+        syncVideoControlUI(video);
+      });
+    }
+
+    syncVideoControlUI(video);
   });
 
-  /* ========================================================================
-     6. "+1 Ep" interactive button in Series Tracker Android mockup
-     ======================================================================== */
-  var plusBtn = document.getElementById('st-plus-btn');
-  if (plusBtn) {
-    plusBtn.addEventListener('click', function () {
-      epCurrent = epCurrent < epTotal ? epCurrent + 1 : 1;
-      updateEpisodeDisplay();
+  if (reelVideos.length && 'IntersectionObserver' in window) {
+    var videoObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          var video = entry.target;
+          if (entry.isIntersecting) {
+            if (video.dataset.userPaused !== 'true') {
+              video.play().catch(function () {});
+            }
+          } else {
+            video.pause();
+          }
+          syncVideoControlUI(video);
+        });
+      },
+      { threshold: 0.35 }
+    );
+
+    reelVideos.forEach(function (video) {
+      videoObserver.observe(video);
     });
   }
 
   /* ========================================================================
-     7. FAQ Accordion
+     5. FAQ Accordion
      ======================================================================== */
   document.querySelectorAll('.faq-question').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -271,6 +307,7 @@
       var accessKey = formData.get('access_key');
 
       if (submitBtn) submitBtn.disabled = true;
+      if (formFeedback) formFeedback.hidden = true;
 
       if (!accessKey || accessKey === 'INSERISCI_LA_TUA_CHIAVE_WEB3FORMS') {
         showFormFeedback(t('form_demo_ok'), false);
@@ -285,10 +322,12 @@
         headers: { Accept: 'application/json' }
       })
         .then(function (res) {
-          return res.json();
+          return res.json().then(function (data) {
+            return { ok: res.ok, data: data };
+          });
         })
-        .then(function (data) {
-          if (data && data.success) {
+        .then(function (result) {
+          if (result.ok && result.data && result.data.success) {
             showFormFeedback(t('form_send_ok'), false);
             contactForm.reset();
           } else {

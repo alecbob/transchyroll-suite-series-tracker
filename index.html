@@ -180,9 +180,9 @@
             </div>
           </div>
 
-          <!-- Right: Smartphone Frame / Video -->
-          <div class="product-media">
-            <div class="phone-showcase-frame">
+          <!-- Right: Real 9:16 Video Player -->
+          <div class="product-media st-reel-wrap">
+            <div class="reel-device-frame">
               <div class="frame-header">
                 <div class="frame-dots" aria-hidden="true">
                   <span class="dot red"></span>
@@ -193,49 +193,30 @@
                 <span class="frame-pill-free" data-i18n="st_badge_free">Free</span>
               </div>
 
-              <div class="media-stage st-stage">
-                <video class="demo-video" autoplay loop muted playsinline src="assets/videos/series-tracker-demo.mp4"></video>
-
-                <!-- Automatic fallback interactive Series Tracker mockup -->
-                <div class="mockup-fallback st-phone-mockup" aria-label="Animated Series Tracker Android preview" data-i18n-aria="st_mock_aria">
-                  <div class="st-phone-shell">
-                    <div class="st-phone-notch"></div>
-                    <div class="st-phone-ui">
-                      <div class="st-ui-top">
-                        <strong>Series Tracker</strong>
-                        <span class="st-ui-tabs">
-                          <span class="active" data-i18n="st_tab_watching">Watching</span>
-                          <span data-i18n="st_tab_planned">Plan to Watch</span>
-                          <span data-i18n="st_tab_completed">Completed</span>
-                        </span>
-                      </div>
-
-                      <div class="st-series-card">
-                        <div class="st-cover" aria-hidden="true">
-                          <span>ANIME</span>
-                        </div>
-                        <div class="st-series-details">
-                          <div class="st-title-row">
-                            <h4>Frieren: Beyond Journey's End</h4>
-                            <span id="st-pct-badge">79%</span>
-                          </div>
-                          <p id="st-ep-text">Episode 19 / 24</p>
-                          <div class="progress-track">
-                            <div class="progress-fill" id="st-progress-fill" style="width: 79%"></div>
-                          </div>
-                          <div class="st-tap-row">
-                            <button type="button" class="st-tap-btn" id="st-plus-btn">+1 Ep</button>
-                            <span class="st-import-tag" data-i18n="st_imported_tag">Imported from Transchyroll</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div class="st-mini-row">
-                        <span>Solo Leveling &bull; 11 / 12</span>
-                        <div class="mini-bar"><span style="width: 92%"></span></div>
-                      </div>
-                    </div>
-                  </div>
+              <div class="video-frame-9x16">
+                <video class="reel-video" autoplay loop muted playsinline preload="metadata" src="MediaTracker_TikTok_Promo.mp4"></video>
+                <div class="video-controls">
+                  <button type="button" class="video-ctrl-btn btn-play-pause" aria-label="Pause video" title="Pause">
+                    <svg class="icon-pause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                      <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+                    </svg>
+                    <svg class="icon-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                    </svg>
+                  </button>
+                  <button type="button" class="video-ctrl-btn btn-mute-toggle" aria-label="Unmute video" title="Unmute">
+                    <svg class="icon-muted" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                      <line x1="23" y1="9" x2="17" y2="15"></line>
+                      <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                    <svg class="icon-unmuted" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg>
+                  </button>
                 </div>
               </div>
             </div>
@@ -247,93 +228,8 @@
     <!-- D. SHOWCASE 2 (COMPANION UTILITY): TRANSCHYROLL (Windows + Android) -->
     <section class="section alt-surface" id="transchyroll">
       <div class="container">
-        <div class="companion-card split-layout split-inverted">
-          <!-- Left: 16:9 Media Stage with PC Demo / Android Demo switcher -->
-          <div class="product-media" data-media-switcher="transchyroll">
-            <div class="media-switcher-bar" role="tablist" aria-label="Select Transchyroll demo platform" data-i18n-aria="tc_tablist_aria">
-              <button type="button" class="switcher-btn active" role="tab" aria-selected="true" data-target="pc">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                <span data-i18n="tc_tab_pc">PC Demo</span>
-              </button>
-              <button type="button" class="switcher-btn" role="tab" aria-selected="false" data-target="android">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-                <span data-i18n="tc_tab_android">Android Demo</span>
-              </button>
-            </div>
-
-            <div class="app-frame">
-              <div class="frame-header">
-                <div class="frame-dots" aria-hidden="true">
-                  <span class="dot red"></span>
-                  <span class="dot yellow"></span>
-                  <span class="dot green"></span>
-                </div>
-                <span class="frame-title" id="tc-frame-title">Transchyroll Desktop &mdash; Windows</span>
-                <span class="frame-pill-ok" data-i18n="tc_frame_local">Local</span>
-              </div>
-
-              <div class="media-stage">
-                <!-- PC Demo Pane -->
-                <div class="media-pane active" data-pane="pc">
-                  <video class="demo-video" autoplay loop muted playsinline src="assets/videos/transchyroll-demo.mp4"></video>
-
-                  <div class="mockup-fallback tc-pc-mockup" aria-label="Animated Transchyroll PC mockup" data-i18n-aria="tc_mock_pc_aria">
-                    <div class="tc-mock-top">
-                      <div class="tc-route">
-                        <span class="tc-node">Crunchyroll</span>
-                        <span class="tc-arrow" aria-hidden="true">&rarr;</span>
-                        <span class="tc-node accent" data-i18n="tc_mock_target">JSON / CSV</span>
-                      </div>
-                      <span class="tc-done-badge" data-i18n="tc_mock_done">100% Completed</span>
-                    </div>
-
-                    <div class="tc-progress-card">
-                      <div class="tc-progress-info">
-                        <strong data-i18n="tc_mock_ready_title">List exported: Windows &amp; Android ready</strong>
-                        <span>100%</span>
-                      </div>
-                      <div class="progress-track">
-                        <div class="progress-fill animate-100"></div>
-                      </div>
-                      <div class="tc-formats">
-                        <span class="fmt active" data-i18n="tc_mock_fmt_json">JSON (Series Tracker)</span>
-                        <span class="fmt">CSV</span>
-                        <span class="fmt" data-i18n="tc_mock_fmt_backup">Local backup</span>
-                      </div>
-                    </div>
-
-                    <div class="tc-log">
-                      <div data-i18n-html="tc_mock_log_1"><span>[OK]</span> Watchlist &amp; History read locally (48 series)</div>
-                      <div class="log-accent" data-i18n-html="tc_mock_log_2"><span>[READY]</span> File exported &bull; Ready for Series Tracker</div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Android Demo Pane -->
-                <div class="media-pane" data-pane="android">
-                  <div class="mockup-fallback tc-android-mockup" aria-label="Animated Transchyroll Android mockup" data-i18n-aria="tc_mock_android_aria">
-                    <div class="mini-phone">
-                      <div class="mini-phone-notch"></div>
-                      <div class="mini-phone-screen">
-                        <div class="mp-head">
-                          <strong>Transchyroll</strong>
-                          <span class="badge-mini-emerald">APK</span>
-                        </div>
-                        <div class="mp-card">
-                          <small data-i18n="tc_mock_mob_sub">Mobile Export</small>
-                          <strong data-i18n="tc_mock_ready_title">List exported: Windows &amp; Android ready</strong>
-                          <div class="progress-track"><div class="progress-fill" style="width: 100%"></div></div>
-                        </div>
-                        <div class="mp-cta" data-i18n="tc_mock_mob_cta">Open in Series Tracker &rarr;</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right: Companion Utility Details & Deluxe Link -->
+        <div class="companion-card split-layout tc-split-layout">
+          <!-- Left: Companion Utility Details & Deluxe Link -->
           <div class="product-info">
             <div class="badge-group">
               <span class="badge badge-neutral" data-i18n="tc_badge_companion">Companion Utility</span>
@@ -378,6 +274,89 @@
                 Explore Deluxe Bundle &mdash; &euro;2,49 &rarr;
               </a>
               <p class="free-note" data-i18n="tc_showcase_note">Includes Transchyroll PC + Android and the Series Tracker Pro license key</p>
+            </div>
+          </div>
+
+          <!-- Right: Two Side-by-Side 9:16 Video Players (Android Mobile + Windows PC) -->
+          <div class="product-media">
+            <div class="tc-reels-grid">
+              <!-- Transchyroll Android Mobile -->
+              <div class="reel-device-frame">
+                <div class="frame-header">
+                  <div class="frame-dots" aria-hidden="true">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                  </div>
+                  <span class="frame-pill-free" data-i18n="tc_vid_android_label">Android Mobile</span>
+                </div>
+
+                <div class="video-frame-9x16">
+                  <video class="reel-video" autoplay loop muted playsinline preload="metadata" src="Transchyroll_TikTok_Final.mp4"></video>
+                  <div class="video-controls">
+                    <button type="button" class="video-ctrl-btn btn-play-pause" aria-label="Pause video" title="Pause">
+                      <svg class="icon-pause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                        <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+                      </svg>
+                      <svg class="icon-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                      </svg>
+                    </button>
+                    <button type="button" class="video-ctrl-btn btn-mute-toggle" aria-label="Unmute video" title="Unmute">
+                      <svg class="icon-muted" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                      </svg>
+                      <svg class="icon-unmuted" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Transchyroll Windows PC -->
+              <div class="reel-device-frame">
+                <div class="frame-header">
+                  <div class="frame-dots" aria-hidden="true">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                  </div>
+                  <span class="frame-pill-orange" data-i18n="tc_vid_pc_label">Windows PC</span>
+                </div>
+
+                <div class="video-frame-9x16">
+                  <video class="reel-video" autoplay loop muted playsinline preload="metadata" src="Transchyroll_TikTok_PC_Final.mp4"></video>
+                  <div class="video-controls">
+                    <button type="button" class="video-ctrl-btn btn-play-pause" aria-label="Pause video" title="Pause">
+                      <svg class="icon-pause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                        <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+                      </svg>
+                      <svg class="icon-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                      </svg>
+                    </button>
+                    <button type="button" class="video-ctrl-btn btn-mute-toggle" aria-label="Unmute video" title="Unmute">
+                      <svg class="icon-muted" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                      </svg>
+                      <svg class="icon-unmuted" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
