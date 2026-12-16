@@ -10,6 +10,8 @@
   <meta property="og:url" content="https://alecbobsky.com/">
   <meta property="og:title" content="Series Tracker &amp; Transchyroll Ecosystem">
   <meta property="og:description" content="Series Tracker free on Android, Pro License for €1,49, or the Deluxe Bundle with Transchyroll (Windows + Android) for €2,49: track every episode and export your Crunchyroll lists.">
+  <link rel="icon" type="image/png" href="logo-transchyroll.png">
+  <link rel="apple-touch-icon" href="logo-transchyroll.png">
   <title>Series Tracker &amp; Transchyroll Ecosystem</title>
   <script>
     (function () {
@@ -43,14 +45,10 @@
   <!-- A. FIXED TOP NAVBAR -->
   <header class="navbar" id="top">
     <div class="container navbar-inner">
-      <a href="#top" class="brand" aria-label="Series Tracker & Transchyroll Ecosystem Home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="5 3 19 12 5 21 5 3"></polygon>
-          </svg>
-        </span>
-        <span class="brand-name">Series Tracker</span>
-        <span class="brand-badge">Ecosystem</span>
+      <a href="#top" class="brand" aria-label="Alecbobsky Suite Home">
+        <img src="logo-transchyroll.png" alt="Alecbobsky Suite logo" class="brand-logo" width="36" height="36">
+        <span class="brand-name">Alecbobsky</span>
+        <span class="brand-badge">Suite</span>
       </a>
 
       <nav class="nav-links" id="nav-menu" aria-label="Main navigation" data-i18n-aria="nav_main_aria">
@@ -106,25 +104,44 @@
   </header>
 
   <main>
-    <!-- B. HERO SECTION (Primary focus on Series Tracker) -->
+    <!-- B. HERO SECTION (App Dock + Primary focus on Series Tracker) -->
     <section class="hero">
       <div class="hero-glow" aria-hidden="true"></div>
-      <div class="container hero-content">
-        <div class="hero-pill">
-          <span class="emerald-dot" aria-hidden="true"></span>
-          <span data-i18n="hero_badge">Available now for Android &amp; Windows</span>
+      <div class="container hero-layout">
+        <div class="hero-dock-card" aria-label="Alecbobsky Suite Apps">
+          <div class="hero-dock-icons">
+            <a href="#series-tracker" class="hero-dock-item">
+              <img src="logo-tracker.svg" alt="Series Tracker" class="hero-dock-icon" width="84" height="84">
+              <span class="hero-dock-name">Series Tracker</span>
+            </a>
+            <a href="#transchyroll" class="hero-dock-item hero-dock-item-second">
+              <img src="logo-transchyroll.png" alt="Transchyroll" class="hero-dock-icon" width="84" height="84">
+              <span class="hero-dock-name">Transchyroll</span>
+            </a>
+          </div>
+          <div class="hero-dock-footer">
+            <span class="emerald-dot" aria-hidden="true"></span>
+            <span>Alecbobsky Suite</span>
+          </div>
         </div>
-        <h1 class="hero-title" data-i18n="hero_title">Track every episode of your series and anime. Transfer your lists in one click.</h1>
-        <p class="hero-subtitle" data-i18n="hero_subtitle">
-          Start free with Series Tracker on Android, unlock Pro features for &euro;1,49, or choose the Deluxe Bundle including Transchyroll for PC and smartphone.
-        </p>
-        <div class="hero-cta">
-          <a href="https://github.com/alecbob/transchyroll-suite-series-tracker/releases/download/v1.0/MediaTracker-v0.11.apk" download="MediaTracker-v0.11.apk" rel="noopener noreferrer" class="btn btn-primary btn-lg">
-            <span data-i18n="hero_cta_st">Download Series Tracker Free</span>
-          </a>
-          <a href="#deluxe-bundle" class="btn btn-secondary btn-lg">
-            <span data-i18n="hero_cta_deluxe">See Deluxe Bundle &mdash; &euro;2,49</span>
-          </a>
+
+        <div class="hero-content">
+          <div class="hero-pill">
+            <span class="emerald-dot" aria-hidden="true"></span>
+            <span data-i18n="hero_badge">Available now for Android &amp; Windows</span>
+          </div>
+          <h1 class="hero-title" data-i18n="hero_title">Track every episode of your series and anime. Transfer your lists in one click.</h1>
+          <p class="hero-subtitle" data-i18n="hero_subtitle">
+            Start free with Series Tracker on Android, unlock Pro features for &euro;1,49, or choose the Deluxe Bundle including Transchyroll for PC and smartphone.
+          </p>
+          <div class="hero-cta">
+            <a href="https://github.com/alecbob/transchyroll-suite-series-tracker/releases/download/v1.0/MediaTracker-v0.11.apk" download="MediaTracker-v0.11.apk" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+              <span data-i18n="hero_cta_st">Download Series Tracker Free</span>
+            </a>
+            <a href="#deluxe-bundle" class="btn btn-secondary btn-lg">
+              <span data-i18n="hero_cta_deluxe">See Deluxe Bundle &mdash; &euro;2,49</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -141,7 +158,10 @@
               <span class="badge badge-emerald" data-i18n="st_badge_free">Free</span>
             </div>
 
-            <h2 class="section-title">Series Tracker</h2>
+            <div class="product-title-row">
+              <img src="logo-tracker.svg" alt="Series Tracker icon" class="product-title-icon" width="48" height="48">
+              <h2 class="section-title">Series Tracker</h2>
+            </div>
             <p class="section-desc" data-i18n="st_desc">
               The lightweight smartphone app built to keep track of every TV show and anime you follow, featuring automatic cover art and one-tap episode updates.
             </p>
@@ -237,7 +257,10 @@
               <span class="badge badge-emerald" data-i18n="tc_badge_and">Android (.apk)</span>
             </div>
 
-            <h2 class="section-title">Transchyroll</h2>
+            <div class="product-title-row">
+              <img src="logo-transchyroll.png" alt="Transchyroll icon" class="product-title-icon" width="48" height="48">
+              <h2 class="section-title">Transchyroll</h2>
+            </div>
             <p class="section-desc" data-i18n="tc_desc">
               The ideal companion tool for Crunchyroll users who want to extract their watchlist and watch history into clean files (JSON / CSV), ready for local backup or instant import into Series Tracker.
             </p>
@@ -428,7 +451,10 @@
             <div class="plan-card plan-pro">
               <div class="plan-top">
                 <div class="offer-badge" data-i18n="plan_pro_offer">LAUNCH OFFER &bull; First 100 downloads only</div>
-                <h4 class="plan-name" data-i18n="plan_pro_title">Unlock Tracker Pro</h4>
+                <div class="plan-title-row">
+                  <img src="logo-tracker.svg" alt="Series Tracker" class="mini-app-icon" width="24" height="24">
+                  <h4 class="plan-name" data-i18n="plan_pro_title">Unlock Tracker Pro</h4>
+                </div>
                 <div class="price-row">
                   <span class="price-old">&euro;2,99</span>
                   <span class="price-now">&euro;1,49</span>
@@ -472,20 +498,26 @@
 
           <div class="deluxe-grid">
             <div class="deluxe-info">
-              <h3 class="deluxe-title" data-i18n="deluxe_title">Complete Bundle: Transchyroll (PC + Android) + Series Tracker Pro</h3>
+              <div class="deluxe-title-row">
+                <div class="deluxe-icons-pair" aria-hidden="true">
+                  <img src="logo-transchyroll.png" alt="" class="mini-app-icon" width="24" height="24">
+                  <img src="logo-tracker.svg" alt="" class="mini-app-icon" width="24" height="24">
+                </div>
+                <h3 class="deluxe-title" data-i18n="deluxe_title">Complete Bundle: Transchyroll (PC + Android) + Series Tracker Pro</h3>
+              </div>
               <p class="deluxe-subtitle" data-i18n="deluxe_subtitle">The ultimate setup for Crunchyroll users who want unlimited tracking and effortless transfers.</p>
 
               <ul class="deluxe-features">
                 <li>
-                  <span class="plan-check amber" aria-hidden="true">&#10003;</span>
+                  <img src="logo-transchyroll.png" alt="Transchyroll" class="mini-app-icon" width="24" height="24">
                   <span data-i18n-html="deluxe_f1"><strong>Transchyroll for Windows (.exe)</strong> &mdash; Export watchlist and watch history from PC</span>
                 </li>
                 <li>
-                  <span class="plan-check amber" aria-hidden="true">&#10003;</span>
+                  <img src="logo-transchyroll.png" alt="Transchyroll" class="mini-app-icon" width="24" height="24">
                   <span data-i18n-html="deluxe_f2"><strong>Transchyroll for Android (.apk)</strong> &mdash; Extract your lists directly from smartphone</span>
                 </li>
                 <li>
-                  <span class="plan-check amber" aria-hidden="true">&#10003;</span>
+                  <img src="logo-tracker.svg" alt="Series Tracker Pro" class="mini-app-icon" width="24" height="24">
                   <span data-i18n-html="deluxe_f3"><strong>Series Tracker Pro license key included</strong> &mdash; Unlimited series and backups (valid for up to 3 devices)</span>
                 </li>
               </ul>
@@ -652,8 +684,13 @@
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand">
-          <strong>Series Tracker &amp; Transchyroll Ecosystem</strong>
-          <span data-i18n="footer_sub">&copy; 2026 &bull; Series Tracker (Android) &amp; Transchyroll (Windows &amp; Android)</span>
+          <div class="footer-brand-row">
+            <img src="logo-transchyroll.png" alt="Alecbobsky Suite logo" class="footer-logo" width="36" height="36">
+            <div class="footer-brand-text">
+              <strong>Alecbobsky Suite</strong>
+              <span data-i18n="footer_sub">&copy; 2026 &bull; Series Tracker (Android) &amp; Transchyroll (Windows &amp; Android)</span>
+            </div>
+          </div>
         </div>
         <div class="footer-links">
           <a href="#series-tracker" data-i18n="nav_series_tracker">Series Tracker</a>

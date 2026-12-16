@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Series Tracker icon">
+  <defs>
+    <linearGradient id="st-bg" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#FB9527"/>
+      <stop offset="55%" stop-color="#F7731D"/>
+      <stop offset="100%" stop-color="#DE4F15"/>
+    </linearGradient>
+    <linearGradient id="st-ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E1E22"/>
+      <stop offset="100%" stop-color="#0D0D10"/>
+    </linearGradient>
+    <filter id="st-drop" x="-12%" y="-12%" width="124%" height="128%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#9A2D08" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- Rounded Square Base matching logo-transchyroll.png -->
+  <rect x="8" y="4" width="496" height="500" rx="92" fill="url(#st-bg)"/>
+  <!-- Subtle 3D bottom bevel + inner rim highlight -->
+  <rect x="10" y="6" width="492" height="496" rx="90" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="4"/>
+  <path d="M 100 498 H 412 C 460 498 498 460 498 412" fill="none" stroke="rgba(120,28,4,0.38)" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Dynamic circular outer ring + white crescent swoosh matching AT icon -->
+  <g filter="url(#st-drop)">
+    <!-- Outer dark swoosh arc -->
+    <path d="M 256 84 A 172 172 0 1 0 402 346 C 378 394 322 426 256 426 A 170 170 0 0 1 256 84 Z" fill="url(#st-ring)"/>
+    <circle cx="256" cy="254" r="154" fill="none" stroke="#18181B" stroke-width="26" stroke-dasharray="760 220" stroke-linecap="round" transform="rotate(-35 256 254)"/>
+    <!-- Crisp white inner crescent accent -->
+    <path d="M 134 326 A 140 140 0 0 1 224 118" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+  </g>
+
+  <!-- Stylized Black/White Play + Episode List emblem -->
+  <g filter="url(#st-drop)">
+    <!-- Bold Play Triangle (black body with crisp white highlight edge) -->
+    <path d="M 172 178 C 172 164 187 156 199 163 L 314 233 C 325 240 325 256 314 263 L 199 333 C 187 340 172 332 172 318 Z" fill="#111114" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round"/>
+    <!-- Inner white play accent -->
+    <path d="M 194 196 L 280 248 L 194 300 Z" fill="#FFFFFF" opacity="0.16"/>
+
+    <!-- Episode List / Progress Bars on the right side (white + black high contrast) -->
+    <rect x="292" y="182" width="76" height="22" rx="11" fill="#111114" stroke="#FFFFFF" stroke-width="4.5"/>
+    <rect x="304" y="224" width="68" height="22" rx="11" fill="#FFFFFF"/>
+    <rect x="292" y="266" width="76" height="22" rx="11" fill="#111114" stroke="#FFFFFF" stroke-width="4.5"/>
+    <!-- Check / active dot -->
+    <circle cx="348" cy="322" r="22" fill="#111114" stroke="#FFFFFF" stroke-width="4.5"/>
+    <circle cx="354" cy="316" r="6" fill="#FFFFFF"/>
+  </g>
+</svg>
